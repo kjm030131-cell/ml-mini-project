@@ -33,7 +33,7 @@
 | 1 | 미실행 (예상 약 0.994) | deskew 픽셀 + 획 특성 + 윤곽 프로파일 → SVC, HOG 없음 | 맥에서 실행 필요 (약 수 시간) |
 | 2 | **0.9958** (정확도) | 원본 561 특성 → Stacking(SVC C=30 g=0.02 + LGBM 1500) → LogisticRegression | 실행 완료 (이전 SVC 단독 0.9931) |
 | 3 | **102,131** (RMSE) | 행별 특성 + W11 유사도 특성(고정 8x8 위치 격자 RBF) → Stacking(XGB + log 가격 LGBM 2개) → LinearRegression(positive), 21,613행 전부 | 실행 완료 (이전 103,077) |
-| 4 | **0.5429** (RMSE) | Stacking(ExtraTrees + XGB + RF + SVR) → LinearRegression(positive) | 실행 완료 (이전 Voting 0.5446) |
+| 4 | **0.5415** (RMSE) | Stacking(ExtraTrees + XGB + RF + SVR + AdaBoost(ExtraTrees 기반)) → LinearRegression(positive) | 실행 완료 (이전 0.5429) |
 
 ## 6. 예전 실험 기록에 대해
 - `project01/experiments`, `project01/results`, `exp/*` 브랜치, `RESEARCH.md` 의 1번 실험은 **대부분 HOG 를 쓰고 셔플 없는 비교**라 위 규칙에 맞지 않는다. 참고용 기록일 뿐 제출 근거로 쓰지 않는다
