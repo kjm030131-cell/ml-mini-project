@@ -31,7 +31,7 @@
 | 프로젝트 | 10-fold 평균 (shuffle=True) | 모델 | 상태 |
 |---|---|---|---|
 | 1 | 미실행 (예상 약 0.994) | deskew 픽셀 + 획 특성 + 윤곽 프로파일 → SVC, HOG 없음 | 맥에서 실행 필요 (약 수 시간) |
-| 2 | **0.9958** (정확도) | 원본 561 특성 → Stacking(SVC C=30 g=0.02 + LGBM 1500) → LogisticRegression | 실행 완료 (이전 SVC 단독 0.9931) |
+| 2 | **0.99646** (정확도) | 원본 561 특성 → Stacking(SVC C=30 g=0.02 + LGBM 1500 잎 15) → LogisticRegression | 실행 완료 (이전 0.99578) |
 | 3 | **101,914** (RMSE) | 행별 특성 + W11 유사도 특성(고정 8x8 위치 격자 RBF, gamma 250) → Stacking(XGB + log 가격 LGBM 2개) → LinearRegression(positive), 21,613행 전부 | 실행 완료 (이전 102,131) |
 | 4 | **0.5415** (RMSE) | Stacking(ExtraTrees + XGB + RF + SVR + AdaBoost(ExtraTrees 기반)) → LinearRegression(positive) | 실행 완료 (이전 0.5429) |
 
