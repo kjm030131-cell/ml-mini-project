@@ -58,3 +58,9 @@
 - 셀 6 (Grid Search): 기존 SVC Grid 그대로 + 가중 SVC Grid (`Pipeline(FunctionTransformer(gravity_weight), SVC(C=30, gamma=0.05))`, k ∈ {1, 4, 8, 12}, cv=kf)
 - 셀 7 (최종 Stacking): 기본 모델에 `("svc_grav", grid_search_w.best_estimator_)` 추가
 - 예상: 시드42 오답 22 → 10-fold 평균 약 0.99701 (이전 0.99646)
+
+## 노트북 실행 결과 (2026-12-11 21:52 완료, 약 58분)
+- 가중 SVC Grid: k1 0.9935 / k4 0.9955 / k8 0.9948 / **k12 0.9956** → k12 선택
+- 최종 Stacking(SVC + 가중SVC k12 + LGBM) 10-fold: [0.99864, 0.99728, 0.99592, 0.99048, 0.99592, 0.99864, 0.99728, 1.0, 0.99864, 0.99728]
+- **10-fold 평균 0.99701 (오답 22, 이전 0.99646 / 오답 26)** — 캐시 예측과 정확히 일치
+- 오차 행렬: SITTING→STANDING 8, STANDING→SITTING 11 (이전 10 / 14)
