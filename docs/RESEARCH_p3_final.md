@@ -32,7 +32,7 @@
 |---|---|---|---|
 | lgb10 + pxgb (기준) | 99,657 | 98,922 | – |
 | lgb10 단독 (참고) | – | 101,886 | – |
-| lgb10 + pxgb_raw | (NB42) | **98,486** | (JUDGE) |
+| lgb10 + pxgb_raw | **98,822** | **98,486** | **채택** (두 시드 모두 개선: −835 / −436) |
 
 - 시드42 값은 제출 노트북(StackingRegressor(cv=KFold(5,shuffle,42)), cross_val_score(cv=KFold(10,shuffle,42))) 실행 결과 그대로.
 - 시드0 값은 같은 방식을 스크립트로 계산 (바깥 KFold(10, shuffle, random_state=0)).
@@ -40,3 +40,10 @@
 ## 규칙 점검
 - 평당 가격 = 그 집 한 채의 price / sqft_living → 학습 fold 정답만 사용, 예측은 같은 행의 sqft_living 만 곱함 (다른 행·통계 없음)
 - 모든 cv 는 shuffle KFold 객체, 허용 모델(LGBM, XGB, Stacking, LinearRegression)만 사용, 21,613행 전부, id 미사용
+
+## 결론
+- 제출 노트북 `project03/mini_proj_03_20221329.ipynb` (= `_next` 복사본에서 평당 가격 모델만 log 없는 버전으로 바꿈) 전체 실행 완료
+- **10-fold 평균 RMSE 98,822** (shuffle KFold 42, 이전 제출 101,914 → `_next` 기준 99,657 → 98,822)
+- Fold 별: 110,033 / 102,319 / 94,335 / 111,669 / 104,730 / 91,539 / 96,395 / 90,201 / 92,791 / 94,207, 표준편차 7,409
+- Grid 셀 출력에 joblib "worker stopped" 경고 1줄이 있으나 Grid 결과는 정상 출력됨 (오류 아님)
+- 실험 스크립트: `project03/experiments/p3_final/` (경로는 실행 환경 기준)
